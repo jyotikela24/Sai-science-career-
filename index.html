@@ -76,6 +76,10 @@ button:active, .btn-link:active{opacity:.8}
  font-weight:bold;
  white-space:nowrap;
 }
+.badge-purple{
+ background:#ede9fe;
+ color:#5b21b6;
+}
 .section-title{
  text-align:left;
  color:#173b78;
@@ -96,8 +100,20 @@ button:active, .btn-link:active{opacity:.8}
  border-radius:10px;
  margin-bottom:14px;
 }
+.case-box{
+ display:none;
+ background:#eef2ff;
+ border-left:4px solid #4f46e5;
+ padding:14px;
+ border-radius:8px;
+ text-align:left;
+ font-size:15px;
+ line-height:1.5;
+ margin-bottom:15px;
+ color:#1e1b4b;
+}
 .option:disabled{opacity:1}
-#quiz, #chapters{display:none}
+#quiz, #chapters, #caseStudies{display:none}
 #result{font-weight:bold;font-size:18px;margin:15px}
 .small{font-size:14px;color:#64748b}
 footer{
@@ -218,6 +234,33 @@ footer{
 </div>
 
 <div class="card">
+<h2>Case-Study & Competency Questions</h2>
+<p>Real-life scenario & NCERT Exemplar level questions.</p>
+<p class="small">3 Case Studies • 12 Competency MCQs</p>
+<button onclick="showCaseStudies()">Attempt Case Studies</button>
+</div>
+
+<div class="card" id="caseStudies">
+<h2>Case-Study Questions</h2>
+<p class="small">Read the real-life situation and answer 4 linked questions.</p>
+
+<button class="chapter-btn" onclick="startCase('cs1')">
+  <span>Case 1: Chemistry — Corrosion & Acid Rain on Monuments</span>
+  <span class="badge badge-purple">4 Qs</span>
+</button>
+<button class="chapter-btn" onclick="startCase('cs2')">
+  <span>Case 2: Biology — Sports Athlete & Anaerobic Respiration</span>
+  <span class="badge badge-purple">4 Qs</span>
+</button>
+<button class="chapter-btn" onclick="startCase('cs3')">
+  <span>Case 3: Physics — Household Parallel Circuit & Fuse</span>
+  <span class="badge badge-purple">4 Qs</span>
+</button>
+
+<button onclick="goHome()">Back to Home</button>
+</div>
+
+<div class="card">
 <h2>CBSE Board Pattern Mock Tests</h2>
 <p>20 Questions (15 MCQs + 5 A&R) • 30 Min Timer</p>
 <button onclick="startMockTest()">Start Mock Test #1</button>
@@ -226,6 +269,7 @@ footer{
 <div class="card" id="quiz">
 <h2 id="quizTitle">Free Science Demo Test</h2>
 <div id="timerBar" class="timer-bar">Time Left: 30:00</div>
+<div id="caseBox" class="case-box"></div>
 <p id="progress"></p>
 <h3 id="question"></h3>
 <div id="options"></div>
@@ -286,6 +330,39 @@ const mockTest1=[
 {q:"19. Assertion (A): Stars appear to twinkle at night.\nReason (R): This is caused by continuous atmospheric refraction of starlight.",o:AR_OPTS,a:0},
 {q:"20. Assertion (A): Decomposers are essential for maintaining balance in an ecosystem.\nReason (R): They break down dead remains and recycle nutrients back to the soil.",o:AR_OPTS,a:0}
 ];
+
+const caseBanks={
+cs1:{
+title:"Case 1: Chemistry — Corrosion & Acid Rain",
+passage:"A student visited a historical city and noticed two things: the white marble walls of an old monument had started turning dull yellow, and the green-coloured copper statues nearby had lost their shiny brown surface. Her teacher explained that industrial gases like SO2 and NO2 dissolve in rainwater to lower its pH below 5.6, and moist air slowly corrodes exposed metals.",
+questions:[
+{q:"1. Which chemical compound is primarily present in marble?",o:["Calcium hydroxide","Calcium carbonate","Sodium carbonate","Calcium chloride"],a:1},
+{q:"2. Rainwater is classified as 'acid rain' when its pH is:",o:["Exactly 7.0","Greater than 7.0","Between 5.6 and 7.0","Less than 5.6"],a:3},
+{q:"3. The green coating formed on the copper statues is chemically:",o:["Basic copper carbonate","Copper oxide","Copper sulphate","Copper chloride"],a:0},
+{q:"4. Which of the following prevents rusting of iron railings?",o:["Washing with salty water","Painting or galvanisation","Keeping in moist air","Wrapping in wet cloth"],a:1}
+]
+},
+cs2:{
+title:"Case 2: Biology — Sports Athlete & Respiration",
+passage:"Rohan is a 400-metre sprint runner. During an intense race, his leg muscles suddenly began to cramp due to heavy exercise. His coach advised him to take deep breaths, rest, and gently massage his legs with warm water to restore normal blood circulation.",
+questions:[
+{q:"1. Muscle cramps during sudden vigorous exercise occur due to the build-up of:",o:["Ethanol","Lactic acid","Carbon monoxide","Pyruvate crystals"],a:1},
+{q:"2. Breakdown of pyruvate into lactic acid takes place in the:",o:["Mitochondria","Nucleus","Cytoplasm of muscle cells","Lungs"],a:2},
+{q:"3. Compared to aerobic respiration, anaerobic respiration in muscles produces:",o:["Much less ATP energy","Equal ATP energy","More ATP energy","No energy at all"],a:0},
+{q:"4. Why does a warm-water massage help relieve muscle cramps?",o:["It cools the blood","It stops breathing","It improves blood circulation and oxygen supply","It breaks down haemoglobin"],a:2}
+]
+},
+cs3:{
+title:"Case 3: Physics — Household Parallel Circuit",
+passage:"In a house, a 220 V main line supplies electricity to a refrigerator, a TV, and a 2 kW electric geyser connected in parallel. A safety fuse is connected in series with the live wire before the appliances. One evening, when the geyser and an electric iron were switched on together, the fuse melted and cut off the power.",
+questions:[
+{q:"1. Why are household appliances connected in parallel instead of series?",o:["To reduce voltage across each","So each gets the same 220 V and works independently","To increase total resistance","To use thicker wires"],a:1},
+{q:"2. What is the key property of a fuse wire?",o:["High resistance and high melting point","Low resistance and high melting point","High resistance and low melting point","Zero resistance and infinite melting point"],a:2},
+{q:"3. What is the approximate current drawn by a 2 kW (2000 W) geyser operating on 220 V?",o:["About 2 A","About 5 A","About 9 A","About 20 A"],a:2},
+{q:"4. Switching on too many high-power appliances in a single socket causes:",o:["Earthing","Overloading","Electrolysis","Induction"],a:1}
+]
+}
+};
 
 const chapterBanks={
 ch1:{
@@ -469,224 +546,4 @@ title:"Ch 11: Electricity (A&R)",
 questions:[
 {q:"Assertion (A): Ammeter is always connected in series in a circuit.\nReason (R): Ammeter has very low resistance.",o:AR_OPTS,a:0},
 {q:"Assertion (A): Voltmeter is always connected in parallel across a resistor.\nReason (R): Voltmeter has very high resistance.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Tungsten is used for filaments of electric bulbs.\nReason (R): Tungsten has a very high melting point.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Alloys like nichrome are used in heating elements.\nReason (R): Alloys have higher resistivity than pure metals and do not oxidise easily at high temperatures.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Fuse wire is made of a material with low melting point.\nReason (R): It melts and breaks the circuit during excessive current flow.",o:AR_OPTS,a:0},
-{q:"Assertion (A): In series connection, total resistance decreases.\nReason (R): In series, equivalent resistance is the sum of individual resistances.",o:AR_OPTS,a:3},
-{q:"Assertion (A): Domestic appliances are connected in parallel.\nReason (R): Each appliance gets the same voltage and can operate independently.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Resistance of a wire is directly proportional to its length.\nReason (R): Longer wires offer more obstruction to the flow of electrons.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Ohm's law holds good at constant temperature.\nReason (R): Potential difference is directly proportional to current (V = IR).",o:AR_OPTS,a:0},
-{q:"Assertion (A): Copper has very low resistivity.\nReason (R): Copper is a good conductor of electricity.",o:AR_OPTS,a:0}
-]
-},
-
-ch12ar:{
-title:"Ch 12: Magnetic Effects of Current (A&R)",
-questions:[
-{q:"Assertion (A): Two magnetic field lines never intersect each other.\nReason (R): At the point of intersection, the compass needle would point in two directions which is impossible.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Magnetic field inside a solenoid is uniform.\nReason (R): Field lines inside a solenoid are parallel straight lines.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Soft iron core is used inside an electromagnet.\nReason (R): Soft iron easily gets magnetised and demagnetised.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Earth wire prevents electric shocks.\nReason (R): It provides a low-resistance conducting path for leakage current to the ground.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Right-hand thumb rule gives the direction of magnetic field around a current-carrying wire.\nReason (R): The thumb points in the direction of current and curled fingers show field direction.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Magnetic field lines always emerge from the south pole.\nReason (R): Outside a magnet, field lines go from north to south pole.",o:AR_OPTS,a:3},
-{q:"Assertion (A): Strength of magnetic field increases if current in a conductor increases.\nReason (R): Magnetic field is directly proportional to the magnitude of current.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Overloading can cause a fire in domestic circuits.\nReason (R): Excessive current generates a large amount of heat in the wires.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Fleming's left-hand rule is used to find force on a current-carrying conductor in a magnetic field.\nReason (R): It relates direction of force, magnetic field, and current.",o:AR_OPTS,a:0},
-{q:"Assertion (A): AC (Alternating Current) is preferred over DC for long-distance transmission.\nReason (R): AC can be transmitted over long distances without much loss of energy.",o:AR_OPTS,a:0}
-]
-},
-
-ch13ar:{
-title:"Ch 13: Our Environment (A&R)",
-questions:[
-{q:"Assertion (A): Decomposers play an important role in the ecosystem.\nReason (R): They break down dead organic waste and replenish nutrients in soil.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Energy flow in a food chain is always unidirectional.\nReason (R): Energy captured by autotrophs does not revert back to solar input.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Only 10% of energy is transferred from one trophic level to the next.\nReason (R): The remaining energy is lost as heat and used in life processes.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Ozone layer protects Earth from harmful UV rays.\nReason (R): CFCs (Chlorofluorocarbons) cause depletion of the ozone layer.",o:AR_OPTS,a:1},
-{q:"Assertion (A): Biodegradable wastes are broken down by microorganisms.\nReason (R): Plastic bags are biodegradable wastes.",o:AR_OPTS,a:2},
-{q:"Assertion (A): Humans occupy the top level in many food chains.\nReason (R): Maximum concentration of non-biodegradable chemicals accumulates in humans.",o:AR_OPTS,a:0},
-{q:"Assertion (A): A food web is more stable than a single food chain.\nReason (R): Organisms have alternative food sources in a food web.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Green plants are called producers.\nReason (R): They prepare their own food by photosynthesis.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Food chains generally consist of only 3 or 4 trophic levels.\nReason (R): Very little energy remains available after 4 trophic levels.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Aquarium is a natural ecosystem.\nReason (R): It is a man-made ecosystem that requires regular cleaning.",o:AR_OPTS,a:3}
-]
-}
-};
-
-let activeQuestions=[];
-let activeTitle="";
-let current=0;
-let score=0;
-let answered=false;
-let timerInterval=null;
-let timeLeft=1800;
-
-function stopTimer(){
- if(timerInterval){
-  clearInterval(timerInterval);
-  timerInterval=null;
- }
- document.getElementById("timerBar").style.display="none";
-}
-
-function startTimer(seconds){
- stopTimer();
- timeLeft=seconds;
- const bar=document.getElementById("timerBar");
- bar.style.display="block";
- updateTimerText();
- timerInterval=setInterval(()=>{
-  timeLeft--;
-  if(timeLeft<=0){
-   stopTimer();
-   finishTest("Time's Up!");
-  }else{
-   updateTimerText();
-  }
- },1000);
-}
-
-function updateTimerText(){
- const m=Math.floor(timeLeft/60);
- const s=timeLeft%60;
- document.getElementById("timerBar").textContent=
-  "Time Left: "+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
-}
-
-function showChapters(){
- stopTimer();
- document.getElementById("quiz").style.display="none";
- document.getElementById("chapters").style.display="block";
- document.getElementById("chapters").scrollIntoView({behavior:"smooth"});
-}
-
-function goHome(){
- stopTimer();
- document.getElementById("quiz").style.display="none";
- document.getElementById("chapters").style.display="none";
- document.getElementById("home").style.display="block";
- document.getElementById("home").scrollIntoView({behavior:"smooth"});
-}
-
-function startDemo(){
- stopTimer();
- activeQuestions=demoQuestions;
- activeTitle="Free Science Demo Test";
- beginQuiz(false);
-}
-
-function startChapter(id){
- stopTimer();
- activeQuestions=chapterBanks[id].questions;
- activeTitle=chapterBanks[id].title;
- document.getElementById("chapters").style.display="none";
- beginQuiz(false);
-}
-
-function startMockTest(){
- activeQuestions=mockTest1;
- activeTitle="CBSE Board Pattern Mock Test #1";
- document.getElementById("chapters").style.display="none";
- beginQuiz(true);
-}
-
-function beginQuiz(withTimer){
- current=0;
- score=0;
- document.getElementById("home").style.display="none";
- document.getElementById("quizTitle").textContent=activeTitle;
- document.getElementById("quiz").style.display="block";
- if(withTimer){
-  startTimer(1800);
- }else{
-  stopTimer();
- }
- showQuestion();
- document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
-}
-
-function showQuestion(){
- answered=false;
- const q=activeQuestions[current];
- document.getElementById("progress").textContent=
- "Question "+(current+1)+" of "+activeQuestions.length;
- document.getElementById("question").textContent=q.q;
- document.getElementById("result").textContent="";
- document.getElementById("nextBtn").style.display="none";
-
- const box=document.getElementById("options");
- box.innerHTML="";
-
- q.o.forEach((option,i)=>{
-  const btn=document.createElement("button");
-  btn.className="option";
-  btn.textContent=String.fromCharCode(65+i)+". "+option;
-  btn.onclick=()=>chooseAnswer(i);
-  box.appendChild(btn);
- });
-}
-
-function chooseAnswer(i){
- if(answered)return;
- answered=true;
-
- const q=activeQuestions[current];
- const buttons=document.querySelectorAll(".option");
-
- buttons.forEach((btn,index)=>{
-  btn.disabled=true;
-  if(index===q.a){
-   btn.style.background="#d1fae5";
-   btn.style.borderColor="#16a34a";
-  }
- });
-
- if(i===q.a){
-  score++;
-  document.getElementById("result").textContent="Correct Answer! Well done.";
- }else{
-  document.getElementById("result").textContent=
-  "Incorrect. Correct answer: "+String.fromCharCode(65+q.a);
- }
-
- document.getElementById("nextBtn").style.display="inline-block";
-}
-
-function nextQuestion(){
- if(!answered)return;
- current++;
- if(current<activeQuestions.length){
-  showQuestion();
- }else{
-  finishTest("Test Completed!");
- }
-}
-
-function finishTest(heading){
- stopTimer();
- document.getElementById("question").textContent=heading;
- document.getElementById("options").innerHTML="";
- document.getElementById("progress").textContent="Your final score";
- document.getElementById("result").textContent=
- "You scored "+score+" out of "+activeQuestions.length;
- document.getElementById("nextBtn").style.display="none";
-
- const restart=document.createElement("button");
- restart.textContent="Try Again";
- restart.onclick=()=>beginQuiz(activeTitle.indexOf("Mock Test")!==-1);
- document.getElementById("options").appendChild(restart);
-
- const chBtn=document.createElement("button");
- chBtn.textContent="All Chapters";
- chBtn.onclick=showChapters;
- document.getElementById("options").appendChild(chBtn);
-
- const home=document.createElement("button");
- home.textContent="Back to Home";
- home.onclick=goHome;
- document.getElementById("options").appendChild(home);
-}
-</script>
-
-</body>
-</html>
+{q:"Assertion (A): Tungsten is used for filaments of electric bulbs.\nReason (R
