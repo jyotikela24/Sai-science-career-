@@ -85,17 +85,21 @@ button:active, .btn-link:active{opacity:.8}
  border-bottom:2px solid #edf2fa;
  padding-bottom:5px;
 }
+.timer-bar{
+ display:none;
+ background:#fef3c7;
+ color:#92400e;
+ border:1px solid #f59e0b;
+ font-weight:bold;
+ font-size:17px;
+ padding:10px 14px;
+ border-radius:10px;
+ margin-bottom:14px;
+}
 .option:disabled{opacity:1}
-#quiz, #chapters, #premiumBox{display:none}
+#quiz, #chapters{display:none}
 #result{font-weight:bold;font-size:18px;margin:15px}
 .small{font-size:14px;color:#64748b}
-.benefit-list{
- text-align:left;
- margin:15px auto;
- max-width:420px;
- line-height:1.7;
- font-size:16px;
-}
 footer{
  background:#173b78;
  color:white;
@@ -135,23 +139,7 @@ footer{
 <div class="price">₹299 / year</div>
 <p>365 days of access from purchase date.</p>
 <a class="btn-link wa-btn" target="_blank" href="https://wa.me/917588344873?text=Hello%20Dr.%20Jyoti%20Kela%2C%20I%20want%20Sai%20Science%20Career%20Premium%20Membership%20299%20per%20year.">Get Premium on WhatsApp</a>
- 
 <p class="small">One-time payment. No automatic renewal.</p>
-</div>
-
-<div class="card" id="premiumBox">
-<h2>Activate Premium Membership</h2>
-<div class="price">₹299 / year</div>
-<ul class="benefit-list">
-  <li>Complete Chapter-wise Question Bank</li>
-  <li>CBSE Board Pattern Full Mock Tests</li>
-  <li>Assertion & Reason + Case-Study Questions</li>
-  <li>365 Days Validity • One-time Payment</li>
-</ul>
-<p class="small">Click below to message Dr. Jyoti Kela on WhatsApp for payment & instant activation.</p>
-<a class="btn-link wa-btn" target="_blank" href="https://wa.me/917588344873?text=Hello%20Dr.%20Jyoti%20Kela%2C%20I%20want%20Sai%20Science%20Career%20Premium%20Membership%20299%20per%20year.">Get Premium on WhatsApp</a>
-<br>
-<button onclick="goHome()">Back to Home</button>
 </div>
 
 <div class="card">
@@ -231,12 +219,13 @@ footer{
 
 <div class="card">
 <h2>CBSE Board Pattern Mock Tests</h2>
-<p>Practise with full-length examination-style papers.</p>
-<button onclick="comingSoon()">View Mock Tests</button>
+<p>20 Questions (15 MCQs + 5 A&R) • 30 Min Timer</p>
+<button onclick="startMockTest()">Start Mock Test #1</button>
 </div>
 
 <div class="card" id="quiz">
 <h2 id="quizTitle">Free Science Demo Test</h2>
+<div id="timerBar" class="timer-bar">Time Left: 30:00</div>
 <p id="progress"></p>
 <h3 id="question"></h3>
 <div id="options"></div>
@@ -273,6 +262,29 @@ const demoQuestions=[
 {q:"Which part of the human brain controls balance?",o:["Cerebrum","Cerebellum","Medulla","Spinal cord"],a:1},
 {q:"What is the chemical formula of baking soda?",o:["NaCl","NaOH","NaHCO3","CaCO3"],a:2},
 {q:"Which mirror is used as a rear-view mirror in vehicles?",o:["Plane mirror","Concave mirror","Convex mirror","None"],a:2}
+];
+
+const mockTest1=[
+{q:"1. Which of the following is an example of an endothermic process?",o:["Respiration","Burning of natural gas","Electrolysis of water","Slaking of lime"],a:2},
+{q:"2. A solution turns red litmus blue. Its pH is likely to be:",o:["1","4","5","10"],a:3},
+{q:"3. Which metal is kept immersed in kerosene oil?",o:["Copper","Sodium","Iron","Aluminium"],a:1},
+{q:"4. The functional group present in ethanoic acid (CH3COOH) is:",o:["Alcohol (-OH)","Aldehyde (-CHO)","Ketone (>C=O)","Carboxylic acid (-COOH)"],a:3},
+{q:"5. The kidneys in human beings are a part of the system for:",o:["Nutrition","Respiration","Excretion","Transportation"],a:2},
+{q:"6. The gap between two neurons is called a:",o:["Dendrite","Synapse","Axon","Impulse"],a:1},
+{q:"7. In a flower, the anther contains:",o:["Sepals","Ovules","Carpel","Pollen grains"],a:3},
+{q:"8. In Mendel's experiment, the F2 phenotypic ratio of a monohybrid cross is:",o:["1:1","2:1","3:1","9:3:3:1"],a:2},
+{q:"9. Where should an object be placed in front of a convex lens to get a real image of the size of the object?",o:["At principal focus","At twice the focal length","At infinity","Between optical centre and focus"],a:1},
+{q:"10. The human eye forms the image of an object at its:",o:["Cornea","Iris","Pupil","Retina"],a:3},
+{q:"11. An electric bulb is rated 220 V and 100 W. When operated on 110 V, the power consumed will be:",o:["100 W","75 W","50 W","25 W"],a:3},
+{q:"12. The magnetic field inside a long straight solenoid-carrying current:",o:["Is zero","Decreases as we move towards its end","Increases as we move towards its end","Is the same at all points"],a:3},
+{q:"13. Which of the following groups contain only biodegradable items?",o:["Grass, flowers and leather","Grass, wood and plastic","Fruit-peels, cake and lime-juice","Both A and C"],a:3},
+{q:"14. Which alloy is commonly used to make heating elements of electric irons?",o:["Brass","Bronze","Nichrome","Solder"],a:2},
+{q:"15. Which vessel carries oxygenated blood from the lungs to the heart?",o:["Pulmonary artery","Pulmonary vein","Vena cava","Aorta"],a:1},
+{q:"16. Assertion (A): Silver articles become black after some time when exposed to air.\nReason (R): Silver reacts with sulphur in the air to form a coating of silver sulphide.",o:AR_OPTS,a:0},
+{q:"17. Assertion (A): Plaster of Paris is used by doctors for supporting fractured bones.\nReason (R): When mixed with water, it changes into gypsum and sets into a hard solid mass.",o:AR_OPTS,a:0},
+{q:"18. Assertion (A): Arteries have thicker muscular walls than veins.\nReason (R): Blood flows under very low pressure in arteries.",o:AR_OPTS,a:2},
+{q:"19. Assertion (A): Stars appear to twinkle at night.\nReason (R): This is caused by continuous atmospheric refraction of starlight.",o:AR_OPTS,a:0},
+{q:"20. Assertion (A): Decomposers are essential for maintaining balance in an ecosystem.\nReason (R): They break down dead remains and recycle nutrients back to the soil.",o:AR_OPTS,a:0}
 ];
 
 const chapterBanks={
@@ -383,4 +395,298 @@ questions:[
 {q:"Assertion (A): Adrenaline prepares the body for emergency situations.\nReason (R): It increases heartbeat and breathing rate.",o:AR_OPTS,a:0},
 {q:"Assertion (A): Touch-me-not plant leaves fold when touched.\nReason (R): This movement is independent of growth.",o:AR_OPTS,a:0},
 {q:"Assertion (A): Abscisic acid inhibits plant growth.\nReason (R): It causes wilting of leaves.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Nerve impulses travel in one direction across a synapse.\nReason (R): Chemicals are released only from the axon terminal of one neuron.",o:AR_OPTS,
+{q:"Assertion (A): Nerve impulses travel in one direction across a synapse.\nReason (R): Chemicals are released only from the axon terminal of one neuron.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Pituitary gland is called the master gland.\nReason (R): It secretes hormones that regulate other endocrine glands.",o:AR_OPTS,a:0}
+]
+},
+
+ch7ar:{
+title:"Ch 7: How do Organisms Reproduce? (A&R)",
+questions:[
+{q:"Assertion (A): DNA copying is essential for reproduction.\nReason (R): It passes genetic information from parents to offspring.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Variations are more common in sexual reproduction than asexual.\nReason (R): Sexual reproduction involves fusion of gametes from two parents.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Plasmodium reproduces by multiple fission.\nReason (R): It divides into many daughter cells simultaneously.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Testes are located outside the abdominal cavity in scrotum.\nReason (R): Sperm formation requires a lower temperature than normal body temperature.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Spores in Rhizopus are covered by thick walls.\nReason (R): Thick walls protect them until they come into contact with a moist surface.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Fertilisation in humans takes place in the uterus.\nReason (R): Implantation of the embryo takes place in the uterus.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Flowers are the reproductive organs of angiosperms.\nReason (R): Stamens and carpels are the reproductive parts of a flower.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Amoeba reproduces by binary fission.\nReason (R): It splits into two equal halves in any plane.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Placenta provides nutrition to the developing embryo.\nReason (R): It contains villi that increase surface area for exchange of glucose and oxygen.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Condoms prevent sexually transmitted diseases (STDs).\nReason (R): They act as a physical barrier preventing direct contact.",o:AR_OPTS,a:0}
+]
+},
+
+ch8ar:{
+title:"Ch 8: Heredity (A&R)",
+questions:[
+{q:"Assertion (A): Mendel selected pea plants for his experiments.\nReason (R): Pea plants have contrasting visible traits and short life cycle.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Traits like tallness (T) are dominant over dwarfness (t).\nReason (R): A single copy of T is enough to make the plant tall.",o:AR_OPTS,a:0},
+{q:"Assertion (A): In humans, the sex of the child is determined by the father.\nReason (R): Males produce two types of gametes (X and Y), while females produce only X.",o:AR_OPTS,a:0},
+{q:"Assertion (A): A human zygote with XY chromosomes develops into a male.\nReason (R): The Y chromosome is inherited from the mother.",o:AR_OPTS,a:2},
+{q:"Assertion (A): Genes control traits in living organisms.\nReason (R): A gene is a segment of DNA that provides information for making a protein.",o:AR_OPTS,a:0},
+{q:"Assertion (A): In F2 generation of a monohybrid cross, the phenotypic ratio is 3:1.\nReason (R): The genotypic ratio is 1:2:1.",o:AR_OPTS,a:1},
+{q:"Assertion (A): Recessive traits are expressed only in homozygous condition.\nReason (R): Dominant alleles mask the expression of recessive alleles.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Chromosomes exist in pairs in somatic cells.\nReason (R): One copy is inherited from the father and one from the mother.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Variations help species survive in changing environments.\nReason (R): Some individuals may have traits suited to new conditions.",o:AR_OPTS,a:0},
+{q:"Assertion (A): In a dihybrid cross, traits are inherited independently.\nReason (R): Mendel proposed the law of independent assortment.",o:AR_OPTS,a:0}
+]
+},
+
+ch9ar:{
+title:"Ch 9: Light – Reflection & Refraction (A&R)",
+questions:[
+{q:"Assertion (A): Convex mirrors are used as rear-view mirrors in vehicles.\nReason (R): They always form virtual, erect, and diminished images with a wider field of view.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Concave mirrors are used by dentists.\nReason (R): Concave mirrors form magnified, erect images when the object is between pole and focus.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Light bends when it passes from air into glass.\nReason (R): The speed of light changes in different media.",o:AR_OPTS,a:0},
+{q:"Assertion (A): The refractive index of diamond is very high.\nReason (R): Light travels fastest in diamond.",o:AR_OPTS,a:2},
+{q:"Assertion (A): A convex lens is called a converging lens.\nReason (R): Parallel rays of light meet at a point after passing through it.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Power of a concave lens is positive.\nReason (R): Focal length of a concave lens is negative.",o:AR_OPTS,a:3},
+{q:"Assertion (A): A pencil partly immersed in water appears bent.\nReason (R): This is due to refraction of light.",o:AR_OPTS,a:0},
+{q:"Assertion (A): SI unit of power of a lens is dioptre.\nReason (R): Power is the reciprocal of focal length in metres.",o:AR_OPTS,a:0},
+{q:"Assertion (A): A plane mirror always forms a virtual and erect image.\nReason (R): The image size is equal to the object size.",o:AR_OPTS,a:1},
+{q:"Assertion (A): The magnification produced by a mirror is -1.\nReason (R): The image is real, inverted, and of the same size as the object.",o:AR_OPTS,a:0}
+]
+},
+
+ch10ar:{
+title:"Ch 10: Human Eye & Colourful World (A&R)",
+questions:[
+{q:"Assertion (A): Sky appears blue during the daytime.\nReason (R): Blue light has shorter wavelength and is scattered more by atmospheric particles.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Danger signal lights are red in colour.\nReason (R): Red light has the longest wavelength and is least scattered by fog or smoke.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Stars appear to twinkle at night.\nReason (R): Twinkling is caused by atmospheric refraction of starlight.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Planets do not twinkle.\nReason (R): Planets are much closer to Earth and act as extended sources of light.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Myopia is corrected using a concave lens.\nReason (R): In myopia, the image is formed in front of the retina.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Hypermetropia is also known as near-sightedness.\nReason (R): A hypermetropic person cannot see nearby objects clearly.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Rainbow is always formed in a direction opposite to the Sun.\nReason (R): Water droplets act like small prisms causing dispersion, refraction, and internal reflection.",o:AR_OPTS,a:0},
+{q:"Assertion (A): The sky appears dark to astronauts in space.\nReason (R): There is no atmosphere in space to scatter sunlight.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Sun appears reddish at sunrise and sunset.\nReason (R): Sunlight travels a longer distance through the atmosphere and blue light is scattered away.",o:AR_OPTS,a:0},
+{q:"Assertion (A): White light splits into seven colours when passing through a prism.\nReason (R): Different colours travel at different speeds in glass.",o:AR_OPTS,a:0}
+]
+},
+
+ch11ar:{
+title:"Ch 11: Electricity (A&R)",
+questions:[
+{q:"Assertion (A): Ammeter is always connected in series in a circuit.\nReason (R): Ammeter has very low resistance.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Voltmeter is always connected in parallel across a resistor.\nReason (R): Voltmeter has very high resistance.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Tungsten is used for filaments of electric bulbs.\nReason (R): Tungsten has a very high melting point.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Alloys like nichrome are used in heating elements.\nReason (R): Alloys have higher resistivity than pure metals and do not oxidise easily at high temperatures.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Fuse wire is made of a material with low melting point.\nReason (R): It melts and breaks the circuit during excessive current flow.",o:AR_OPTS,a:0},
+{q:"Assertion (A): In series connection, total resistance decreases.\nReason (R): In series, equivalent resistance is the sum of individual resistances.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Domestic appliances are connected in parallel.\nReason (R): Each appliance gets the same voltage and can operate independently.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Resistance of a wire is directly proportional to its length.\nReason (R): Longer wires offer more obstruction to the flow of electrons.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Ohm's law holds good at constant temperature.\nReason (R): Potential difference is directly proportional to current (V = IR).",o:AR_OPTS,a:0},
+{q:"Assertion (A): Copper has very low resistivity.\nReason (R): Copper is a good conductor of electricity.",o:AR_OPTS,a:0}
+]
+},
+
+ch12ar:{
+title:"Ch 12: Magnetic Effects of Current (A&R)",
+questions:[
+{q:"Assertion (A): Two magnetic field lines never intersect each other.\nReason (R): At the point of intersection, the compass needle would point in two directions which is impossible.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Magnetic field inside a solenoid is uniform.\nReason (R): Field lines inside a solenoid are parallel straight lines.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Soft iron core is used inside an electromagnet.\nReason (R): Soft iron easily gets magnetised and demagnetised.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Earth wire prevents electric shocks.\nReason (R): It provides a low-resistance conducting path for leakage current to the ground.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Right-hand thumb rule gives the direction of magnetic field around a current-carrying wire.\nReason (R): The thumb points in the direction of current and curled fingers show field direction.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Magnetic field lines always emerge from the south pole.\nReason (R): Outside a magnet, field lines go from north to south pole.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Strength of magnetic field increases if current in a conductor increases.\nReason (R): Magnetic field is directly proportional to the magnitude of current.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Overloading can cause a fire in domestic circuits.\nReason (R): Excessive current generates a large amount of heat in the wires.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Fleming's left-hand rule is used to find force on a current-carrying conductor in a magnetic field.\nReason (R): It relates direction of force, magnetic field, and current.",o:AR_OPTS,a:0},
+{q:"Assertion (A): AC (Alternating Current) is preferred over DC for long-distance transmission.\nReason (R): AC can be transmitted over long distances without much loss of energy.",o:AR_OPTS,a:0}
+]
+},
+
+ch13ar:{
+title:"Ch 13: Our Environment (A&R)",
+questions:[
+{q:"Assertion (A): Decomposers play an important role in the ecosystem.\nReason (R): They break down dead organic waste and replenish nutrients in soil.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Energy flow in a food chain is always unidirectional.\nReason (R): Energy captured by autotrophs does not revert back to solar input.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Only 10% of energy is transferred from one trophic level to the next.\nReason (R): The remaining energy is lost as heat and used in life processes.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Ozone layer protects Earth from harmful UV rays.\nReason (R): CFCs (Chlorofluorocarbons) cause depletion of the ozone layer.",o:AR_OPTS,a:1},
+{q:"Assertion (A): Biodegradable wastes are broken down by microorganisms.\nReason (R): Plastic bags are biodegradable wastes.",o:AR_OPTS,a:2},
+{q:"Assertion (A): Humans occupy the top level in many food chains.\nReason (R): Maximum concentration of non-biodegradable chemicals accumulates in humans.",o:AR_OPTS,a:0},
+{q:"Assertion (A): A food web is more stable than a single food chain.\nReason (R): Organisms have alternative food sources in a food web.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Green plants are called producers.\nReason (R): They prepare their own food by photosynthesis.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Food chains generally consist of only 3 or 4 trophic levels.\nReason (R): Very little energy remains available after 4 trophic levels.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Aquarium is a natural ecosystem.\nReason (R): It is a man-made ecosystem that requires regular cleaning.",o:AR_OPTS,a:3}
+]
+}
+};
+
+let activeQuestions=[];
+let activeTitle="";
+let current=0;
+let score=0;
+let answered=false;
+let timerInterval=null;
+let timeLeft=1800;
+
+function stopTimer(){
+ if(timerInterval){
+  clearInterval(timerInterval);
+  timerInterval=null;
+ }
+ document.getElementById("timerBar").style.display="none";
+}
+
+function startTimer(seconds){
+ stopTimer();
+ timeLeft=seconds;
+ const bar=document.getElementById("timerBar");
+ bar.style.display="block";
+ updateTimerText();
+ timerInterval=setInterval(()=>{
+  timeLeft--;
+  if(timeLeft<=0){
+   stopTimer();
+   finishTest("Time's Up!");
+  }else{
+   updateTimerText();
+  }
+ },1000);
+}
+
+function updateTimerText(){
+ const m=Math.floor(timeLeft/60);
+ const s=timeLeft%60;
+ document.getElementById("timerBar").textContent=
+  "Time Left: "+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+
+function showChapters(){
+ stopTimer();
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("chapters").style.display="block";
+ document.getElementById("chapters").scrollIntoView({behavior:"smooth"});
+}
+
+function goHome(){
+ stopTimer();
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("chapters").style.display="none";
+ document.getElementById("home").style.display="block";
+ document.getElementById("home").scrollIntoView({behavior:"smooth"});
+}
+
+function startDemo(){
+ stopTimer();
+ activeQuestions=demoQuestions;
+ activeTitle="Free Science Demo Test";
+ beginQuiz(false);
+}
+
+function startChapter(id){
+ stopTimer();
+ activeQuestions=chapterBanks[id].questions;
+ activeTitle=chapterBanks[id].title;
+ document.getElementById("chapters").style.display="none";
+ beginQuiz(false);
+}
+
+function startMockTest(){
+ activeQuestions=mockTest1;
+ activeTitle="CBSE Board Pattern Mock Test #1";
+ document.getElementById("chapters").style.display="none";
+ beginQuiz(true);
+}
+
+function beginQuiz(withTimer){
+ current=0;
+ score=0;
+ document.getElementById("home").style.display="none";
+ document.getElementById("quizTitle").textContent=activeTitle;
+ document.getElementById("quiz").style.display="block";
+ if(withTimer){
+  startTimer(1800);
+ }else{
+  stopTimer();
+ }
+ showQuestion();
+ document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+}
+
+function showQuestion(){
+ answered=false;
+ const q=activeQuestions[current];
+ document.getElementById("progress").textContent=
+ "Question "+(current+1)+" of "+activeQuestions.length;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("result").textContent="";
+ document.getElementById("nextBtn").style.display="none";
+
+ const box=document.getElementById("options");
+ box.innerHTML="";
+
+ q.o.forEach((option,i)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=String.fromCharCode(65+i)+". "+option;
+  btn.onclick=()=>chooseAnswer(i);
+  box.appendChild(btn);
+ });
+}
+
+function chooseAnswer(i){
+ if(answered)return;
+ answered=true;
+
+ const q=activeQuestions[current];
+ const buttons=document.querySelectorAll(".option");
+
+ buttons.forEach((btn,index)=>{
+  btn.disabled=true;
+  if(index===q.a){
+   btn.style.background="#d1fae5";
+   btn.style.borderColor="#16a34a";
+  }
+ });
+
+ if(i===q.a){
+  score++;
+  document.getElementById("result").textContent="Correct Answer! Well done.";
+ }else{
+  document.getElementById("result").textContent=
+  "Incorrect. Correct answer: "+String.fromCharCode(65+q.a);
+ }
+
+ document.getElementById("nextBtn").style.display="inline-block";
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ current++;
+ if(current<activeQuestions.length){
+  showQuestion();
+ }else{
+  finishTest("Test Completed!");
+ }
+}
+
+function finishTest(heading){
+ stopTimer();
+ document.getElementById("question").textContent=heading;
+ document.getElementById("options").innerHTML="";
+ document.getElementById("progress").textContent="Your final score";
+ document.getElementById("result").textContent=
+ "You scored "+score+" out of "+activeQuestions.length;
+ document.getElementById("nextBtn").style.display="none";
+
+ const restart=document.createElement("button");
+ restart.textContent="Try Again";
+ restart.onclick=()=>beginQuiz(activeTitle.indexOf("Mock Test")!==-1);
+ document.getElementById("options").appendChild(restart);
+
+ const chBtn=document.createElement("button");
+ chBtn.textContent="All Chapters";
+ chBtn.onclick=showChapters;
+ document.getElementById("options").appendChild(chBtn);
+
+ const home=document.createElement("button");
+ home.textContent="Back to Home";
+ home.onclick=goHome;
+ document.getElementById("options").appendChild(home);
+}
+</script>
+
+</body>
+</html>
