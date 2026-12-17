@@ -33,7 +33,7 @@ main{padding:20px 12px;max-width:650px;margin:auto}
 h2{font-size:23px;margin-top:0}
 h3{font-size:18px;white-space:pre-line;text-align:left;line-height:1.5}
 p{font-size:17px;line-height:1.5}
-button{
+button, .btn-link{
  background:#173b78;
  color:white;
  border:0;
@@ -42,8 +42,14 @@ button{
  font-size:17px;
  cursor:pointer;
  margin:7px;
+ display:inline-block;
+ text-decoration:none;
 }
-button:active{opacity:.8}
+.wa-btn{
+ background:#16a34a;
+ font-weight:bold;
+}
+button:active, .btn-link:active{opacity:.8}
 .option, .chapter-btn{
  display:block;
  width:100%;
@@ -80,9 +86,16 @@ button:active{opacity:.8}
  padding-bottom:5px;
 }
 .option:disabled{opacity:1}
-#quiz, #chapters{display:none}
+#quiz, #chapters, #premiumBox{display:none}
 #result{font-weight:bold;font-size:18px;margin:15px}
 .small{font-size:14px;color:#64748b}
+.benefit-list{
+ text-align:left;
+ margin:15px auto;
+ max-width:420px;
+ line-height:1.7;
+ font-size:16px;
+}
 footer{
  background:#173b78;
  color:white;
@@ -121,8 +134,23 @@ footer{
 <p>Access complete Science practice and mock tests.</p>
 <div class="price">₹299 / year</div>
 <p>365 days of access from purchase date.</p>
-<button onclick="premiumInfo()">Explore Premium</button>
+<button onclick="openPremium()">Explore Premium</button>
 <p class="small">One-time payment. No automatic renewal.</p>
+</div>
+
+<div class="card" id="premiumBox">
+<h2>Activate Premium Membership</h2>
+<div class="price">₹299 / year</div>
+<ul class="benefit-list">
+  <li>Complete Chapter-wise Question Bank</li>
+  <li>CBSE Board Pattern Full Mock Tests</li>
+  <li>Assertion & Reason + Case-Study Questions</li>
+  <li>365 Days Validity • One-time Payment</li>
+</ul>
+<p class="small">Click below to message Dr. Jyoti Kela on WhatsApp for payment & instant activation.</p>
+<a class="btn-link wa-btn" target="_blank" href="https://wa.me/917588344873?text=Hello%20Dr.%20Jyoti%20Kela%2C%20I%20want%20to%20buy%20Sai%20Science%20Career%20Premium%20Membership%20(%E2%82%B9299%2Fyear).%20Please%20share%20payment%20details.">Get Premium on WhatsApp</a>
+<br>
+<button onclick="goHome()">Back to Home</button>
 </div>
 
 <div class="card">
@@ -219,6 +247,7 @@ footer{
 <h2>Contact</h2>
 <p>Dr. Jyoti Kela</p>
 <p>Sai Science Career</p>
+<a class="btn-link wa-btn" target="_blank" href="https://wa.me/917588344873?text=Hello%20Dr.%20Jyoti%20Kela%2C%20I%20have%20a%20query%20about%20Sai%20Science%20Career.">WhatsApp Us</a>
 </div>
 
 </main>
@@ -411,195 +440,4 @@ title:"Ch 10: Human Eye & Colourful World (A&R)",
 questions:[
 {q:"Assertion (A): Sky appears blue during the daytime.\nReason (R): Blue light has shorter wavelength and is scattered more by atmospheric particles.",o:AR_OPTS,a:0},
 {q:"Assertion (A): Danger signal lights are red in colour.\nReason (R): Red light has the longest wavelength and is least scattered by fog or smoke.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Stars appear to twinkle at night.\nReason (R): Twinkling is caused by atmospheric refraction of starlight.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Planets do not twinkle.\nReason (R): Planets are much closer to Earth and act as extended sources of light.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Myopia is corrected using a concave lens.\nReason (R): In myopia, the image is formed in front of the retina.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Hypermetropia is also known as near-sightedness.\nReason (R): A hypermetropic person cannot see nearby objects clearly.",o:AR_OPTS,a:3},
-{q:"Assertion (A): Rainbow is always formed in a direction opposite to the Sun.\nReason (R): Water droplets act like small prisms causing dispersion, refraction, and internal reflection.",o:AR_OPTS,a:0},
-{q:"Assertion (A): The sky appears dark to astronauts in space.\nReason (R): There is no atmosphere in space to scatter sunlight.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Sun appears reddish at sunrise and sunset.\nReason (R): Sunlight travels a longer distance through the atmosphere and blue light is scattered away.",o:AR_OPTS,a:0},
-{q:"Assertion (A): White light splits into seven colours when passing through a prism.\nReason (R): Different colours travel at different speeds in glass.",o:AR_OPTS,a:0}
-]
-},
-
-ch11ar:{
-title:"Ch 11: Electricity (A&R)",
-questions:[
-{q:"Assertion (A): Ammeter is always connected in series in a circuit.\nReason (R): Ammeter has very low resistance.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Voltmeter is always connected in parallel across a resistor.\nReason (R): Voltmeter has very high resistance.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Tungsten is used for filaments of electric bulbs.\nReason (R): Tungsten has a very high melting point.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Alloys like nichrome are used in heating elements.\nReason (R): Alloys have higher resistivity than pure metals and do not oxidise easily at high temperatures.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Fuse wire is made of a material with low melting point.\nReason (R): It melts and breaks the circuit during excessive current flow.",o:AR_OPTS,a:0},
-{q:"Assertion (A): In series connection, total resistance decreases.\nReason (R): In series, equivalent resistance is the sum of individual resistances.",o:AR_OPTS,a:3},
-{q:"Assertion (A): Domestic appliances are connected in parallel.\nReason (R): Each appliance gets the same voltage and can operate independently.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Resistance of a wire is directly proportional to its length.\nReason (R): Longer wires offer more obstruction to the flow of electrons.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Ohm's law holds good at constant temperature.\nReason (R): Potential difference is directly proportional to current (V = IR).",o:AR_OPTS,a:0},
-{q:"Assertion (A): Copper has very low resistivity.\nReason (R): Copper is a good conductor of electricity.",o:AR_OPTS,a:0}
-]
-},
-
-ch12ar:{
-title:"Ch 12: Magnetic Effects of Current (A&R)",
-questions:[
-{q:"Assertion (A): Two magnetic field lines never intersect each other.\nReason (R): At the point of intersection, the compass needle would point in two directions which is impossible.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Magnetic field inside a solenoid is uniform.\nReason (R): Field lines inside a solenoid are parallel straight lines.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Soft iron core is used inside an electromagnet.\nReason (R): Soft iron easily gets magnetised and demagnetised.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Earth wire prevents electric shocks.\nReason (R): It provides a low-resistance conducting path for leakage current to the ground.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Right-hand thumb rule gives the direction of magnetic field around a current-carrying wire.\nReason (R): The thumb points in the direction of current and curled fingers show field direction.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Magnetic field lines always emerge from the south pole.\nReason (R): Outside a magnet, field lines go from north to south pole.",o:AR_OPTS,a:3},
-{q:"Assertion (A): Strength of magnetic field increases if current in a conductor increases.\nReason (R): Magnetic field is directly proportional to the magnitude of current.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Overloading can cause a fire in domestic circuits.\nReason (R): Excessive current generates a large amount of heat in the wires.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Fleming's left-hand rule is used to find force on a current-carrying conductor in a magnetic field.\nReason (R): It relates direction of force, magnetic field, and current.",o:AR_OPTS,a:0},
-{q:"Assertion (A): AC (Alternating Current) is preferred over DC for long-distance transmission.\nReason (R): AC can be transmitted over long distances without much loss of energy.",o:AR_OPTS,a:0}
-]
-},
-
-ch13ar:{
-title:"Ch 13: Our Environment (A&R)",
-questions:[
-{q:"Assertion (A): Decomposers play an important role in the ecosystem.\nReason (R): They break down dead organic waste and replenish nutrients in soil.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Energy flow in a food chain is always unidirectional.\nReason (R): Energy captured by autotrophs does not revert back to solar input.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Only 10% of energy is transferred from one trophic level to the next.\nReason (R): The remaining energy is lost as heat and used in life processes.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Ozone layer protects Earth from harmful UV rays.\nReason (R): CFCs (Chlorofluorocarbons) cause depletion of the ozone layer.",o:AR_OPTS,a:1},
-{q:"Assertion (A): Biodegradable wastes are broken down by microorganisms.\nReason (R): Plastic bags are biodegradable wastes.",o:AR_OPTS,a:2},
-{q:"Assertion (A): Humans occupy the top level in many food chains.\nReason (R): Maximum concentration of non-biodegradable chemicals accumulates in humans.",o:AR_OPTS,a:0},
-{q:"Assertion (A): A food web is more stable than a single food chain.\nReason (R): Organisms have alternative food sources in a food web.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Green plants are called producers.\nReason (R): They prepare their own food by photosynthesis.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Food chains generally consist of only 3 or 4 trophic levels.\nReason (R): Very little energy remains available after 4 trophic levels.",o:AR_OPTS,a:0},
-{q:"Assertion (A): Aquarium is a natural ecosystem.\nReason (R): It is a man-made ecosystem that requires regular cleaning.",o:AR_OPTS,a:3}
-]
-}
-};
-
-let activeQuestions=[];
-let activeTitle="";
-let current=0;
-let score=0;
-let answered=false;
-
-function showChapters(){
- document.getElementById("quiz").style.display="none";
- document.getElementById("chapters").style.display="block";
- document.getElementById("chapters").scrollIntoView({behavior:"smooth"});
-}
-
-function goHome(){
- document.getElementById("quiz").style.display="none";
- document.getElementById("chapters").style.display="none";
- document.getElementById("home").style.display="block";
- document.getElementById("home").scrollIntoView({behavior:"smooth"});
-}
-
-function startDemo(){
- activeQuestions=demoQuestions;
- activeTitle="Free Science Demo Test";
- beginQuiz();
-}
-
-function startChapter(id){
- activeQuestions=chapterBanks[id].questions;
- activeTitle=chapterBanks[id].title;
- document.getElementById("chapters").style.display="none";
- beginQuiz();
-}
-
-function beginQuiz(){
- current=0;
- score=0;
- document.getElementById("home").style.display="none";
- document.getElementById("quizTitle").textContent=activeTitle;
- document.getElementById("quiz").style.display="block";
- showQuestion();
- document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
-}
-
-function showQuestion(){
- answered=false;
- const q=activeQuestions[current];
- document.getElementById("progress").textContent=
- "Question "+(current+1)+" of "+activeQuestions.length;
- document.getElementById("question").textContent=q.q;
- document.getElementById("result").textContent="";
- document.getElementById("nextBtn").style.display="none";
-
- const box=document.getElementById("options");
- box.innerHTML="";
-
- q.o.forEach((option,i)=>{
-  const btn=document.createElement("button");
-  btn.className="option";
-  btn.textContent=String.fromCharCode(65+i)+". "+option;
-  btn.onclick=()=>chooseAnswer(i);
-  box.appendChild(btn);
- });
-}
-
-function chooseAnswer(i){
- if(answered)return;
- answered=true;
-
- const q=activeQuestions[current];
- const buttons=document.querySelectorAll(".option");
-
- buttons.forEach((btn,index)=>{
-  btn.disabled=true;
-  if(index===q.a){
-   btn.style.background="#d1fae5";
-   btn.style.borderColor="#16a34a";
-  }
- });
-
- if(i===q.a){
-  score++;
-  document.getElementById("result").textContent="Correct Answer! Well done.";
- }else{
-  document.getElementById("result").textContent=
-  "Incorrect. Correct answer: "+String.fromCharCode(65+q.a);
- }
-
- document.getElementById("nextBtn").style.display="inline-block";
-}
-
-function nextQuestion(){
- if(!answered)return;
-
- current++;
-
- if(current<activeQuestions.length){
-  showQuestion();
- }else{
-  document.getElementById("question").textContent="Test Completed!";
-  document.getElementById("options").innerHTML="";
-  document.getElementById("progress").textContent="Your final score";
-  document.getElementById("result").textContent=
-  "You scored "+score+" out of "+activeQuestions.length;
-  document.getElementById("nextBtn").style.display="none";
-
-  const restart=document.createElement("button");
-  restart.textContent="Try Again";
-  restart.onclick=beginQuiz;
-  document.getElementById("options").appendChild(restart);
-
-  const chBtn=document.createElement("button");
-  chBtn.textContent="All Chapters";
-  chBtn.onclick=showChapters;
-  document.getElementById("options").appendChild(chBtn);
-
-  const home=document.createElement("button");
-  home.textContent="Back to Home";
-  home.onclick=goHome;
-  document.getElementById("options").appendChild(home);
- }
-}
-
-function premiumInfo(){
- alert("Premium Membership: ₹299 for 365 days. Online payment and account activation will be added in a later version.");
-}
-
-function comingSoon(){
- alert("This feature is under development. Please check again soon!");
-}
-</script>
-
-</body>
-</html>
+{q:"Assertion (A): Stars appear to twinkle at night.\nReason (R): Twinkling is caused by atmospheric refraction of starlight.",o:AR_OPTS
