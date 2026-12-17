@@ -31,7 +31,7 @@ main{padding:20px 12px;max-width:650px;margin:auto}
  text-align:center;
 }
 h2{font-size:23px;margin-top:0}
-h3{font-size:19px}
+h3{font-size:18px;white-space:pre-line;text-align:left;line-height:1.5}
 p{font-size:17px;line-height:1.5}
 button{
  background:#173b78;
@@ -52,24 +52,23 @@ button:active{opacity:.8}
  border:1px solid #d5deed;
  text-align:left;
  margin:10px 0;
- font-size:16px;
+ font-size:15px;
+ line-height:1.4;
 }
 .chapter-btn{
  display:flex;
  justify-content:space-between;
  align-items:center;
+ gap:8px;
 }
 .badge{
- font-size:12px;
+ font-size:11px;
  padding:4px 8px;
  border-radius:8px;
  background:#d1fae5;
  color:#166534;
  font-weight:bold;
-}
-.badge-soon{
- background:#e2e8f0;
- color:#475569;
+ white-space:nowrap;
 }
 .section-title{
  text-align:left;
@@ -82,7 +81,7 @@ button:active{opacity:.8}
 }
 .option:disabled{opacity:1}
 #quiz, #chapters{display:none}
-#result{font-weight:bold;font-size:20px;margin:15px}
+#result{font-weight:bold;font-size:18px;margin:15px}
 .small{font-size:14px;color:#64748b}
 footer{
  background:#173b78;
@@ -129,7 +128,7 @@ footer{
 <div class="card">
 <h2>Chapter-wise Practice</h2>
 <p>Physics • Chemistry • Biology</p>
-<p class="small">Select a chapter to start practicing MCQs.</p>
+<p class="small">All 13 Chapters with 10 Assertion & Reason MCQs each!</p>
 <button onclick="showChapters()">Explore Chapters</button>
 </div>
 
@@ -138,60 +137,64 @@ footer{
 
 <div class="section-title">Chemistry</div>
 <button class="chapter-btn" onclick="startChapter('ch1')">
-  <span>1. Chemical Reactions & Equations</span>
+  <span>1. Chemical Reactions & Equations (MCQ)</span>
   <span class="badge">10 MCQs</span>
 </button>
-<button class="chapter-btn" onclick="comingSoon()">
-  <span>2. Acids, Bases and Salts</span>
-  <span class="badge badge-soon">Soon</span>
+<button class="chapter-btn" onclick="startChapter('ch1ar')">
+  <span>1. Chemical Reactions & Equations (A&R)</span>
+  <span class="badge">10 A&R</span>
 </button>
-<button class="chapter-btn" onclick="comingSoon()">
-  <span>3. Metals and Non-metals</span>
-  <span class="badge badge-soon">Soon</span>
+<button class="chapter-btn" onclick="startChapter('ch2ar')">
+  <span>2. Acids, Bases and Salts (A&R)</span>
+  <span class="badge">10 A&R</span>
 </button>
-<button class="chapter-btn" onclick="comingSoon()">
-  <span>4. Carbon and its Compounds</span>
-  <span class="badge badge-soon">Soon</span>
+<button class="chapter-btn" onclick="startChapter('ch3ar')">
+  <span>3. Metals and Non-metals (A&R)</span>
+  <span class="badge">10 A&R</span>
+</button>
+<button class="chapter-btn" onclick="startChapter('ch4ar')">
+  <span>4. Carbon and its Compounds (A&R)</span>
+  <span class="badge">10 A&R</span>
 </button>
 
 <div class="section-title">Biology</div>
-<button class="chapter-btn" onclick="comingSoon()">
-  <span>5. Life Processes</span>
-  <span class="badge badge-soon">Soon</span>
+<button class="chapter-btn" onclick="startChapter('ch5ar')">
+  <span>5. Life Processes (A&R)</span>
+  <span class="badge">10 A&R</span>
 </button>
-<button class="chapter-btn" onclick="comingSoon()">
-  <span>6. Control and Coordination</span>
-  <span class="badge badge-soon">Soon</span>
+<button class="chapter-btn" onclick="startChapter('ch6ar')">
+  <span>6. Control and Coordination (A&R)</span>
+  <span class="badge">10 A&R</span>
 </button>
-<button class="chapter-btn" onclick="comingSoon()">
-  <span>7. How do Organisms Reproduce?</span>
-  <span class="badge badge-soon">Soon</span>
+<button class="chapter-btn" onclick="startChapter('ch7ar')">
+  <span>7. How do Organisms Reproduce? (A&R)</span>
+  <span class="badge">10 A&R</span>
 </button>
-<button class="chapter-btn" onclick="comingSoon()">
-  <span>8. Heredity</span>
-  <span class="badge badge-soon">Soon</span>
+<button class="chapter-btn" onclick="startChapter('ch8ar')">
+  <span>8. Heredity (A&R)</span>
+  <span class="badge">10 A&R</span>
 </button>
-<button class="chapter-btn" onclick="comingSoon()">
-  <span>13. Our Environment</span>
-  <span class="badge badge-soon">Soon</span>
+<button class="chapter-btn" onclick="startChapter('ch13ar')">
+  <span>13. Our Environment (A&R)</span>
+  <span class="badge">10 A&R</span>
 </button>
 
 <div class="section-title">Physics</div>
-<button class="chapter-btn" onclick="comingSoon()">
-  <span>9. Light – Reflection and Refraction</span>
-  <span class="badge badge-soon">Soon</span>
+<button class="chapter-btn" onclick="startChapter('ch9ar')">
+  <span>9. Light – Reflection & Refraction (A&R)</span>
+  <span class="badge">10 A&R</span>
 </button>
-<button class="chapter-btn" onclick="comingSoon()">
-  <span>10. The Human Eye & Colourful World</span>
-  <span class="badge badge-soon">Soon</span>
+<button class="chapter-btn" onclick="startChapter('ch10ar')">
+  <span>10. Human Eye & Colourful World (A&R)</span>
+  <span class="badge">10 A&R</span>
 </button>
-<button class="chapter-btn" onclick="comingSoon()">
-  <span>11. Electricity</span>
-  <span class="badge badge-soon">Soon</span>
+<button class="chapter-btn" onclick="startChapter('ch11ar')">
+  <span>11. Electricity (A&R)</span>
+  <span class="badge">10 A&R</span>
 </button>
-<button class="chapter-btn" onclick="comingSoon()">
-  <span>12. Magnetic Effects of Electric Current</span>
-  <span class="badge badge-soon">Soon</span>
+<button class="chapter-btn" onclick="startChapter('ch12ar')">
+  <span>12. Magnetic Effects of Current (A&R)</span>
+  <span class="badge">10 A&R</span>
 </button>
 
 <button onclick="goHome()">Back to Home</button>
@@ -227,37 +230,24 @@ footer{
 </footer>
 
 <script>
+const AR_OPTS = [
+  "Both A and R are true, and R is the correct explanation of A.",
+  "Both A and R are true, but R is NOT the correct explanation of A.",
+  "A is true, but R is false.",
+  "A is false, but R is true."
+];
+
 const demoQuestions=[
-{
-q:"Which gas is released during photosynthesis?",
-o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],
-a:0
-},
-{
-q:"What is the SI unit of electric current?",
-o:["Volt","Ohm","Ampere","Watt"],
-a:2
-},
-{
-q:"Which part of the human brain controls balance?",
-o:["Cerebrum","Cerebellum","Medulla","Spinal cord"],
-a:1
-},
-{
-q:"What is the chemical formula of baking soda?",
-o:["NaCl","NaOH","NaHCO3","CaCO3"],
-a:2
-},
-{
-q:"Which mirror is used as a rear-view mirror in vehicles?",
-o:["Plane mirror","Concave mirror","Convex mirror","None"],
-a:2
-}
+{q:"Which gas is released during photosynthesis?",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:0},
+{q:"What is the SI unit of electric current?",o:["Volt","Ohm","Ampere","Watt"],a:2},
+{q:"Which part of the human brain controls balance?",o:["Cerebrum","Cerebellum","Medulla","Spinal cord"],a:1},
+{q:"What is the chemical formula of baking soda?",o:["NaCl","NaOH","NaHCO3","CaCO3"],a:2},
+{q:"Which mirror is used as a rear-view mirror in vehicles?",o:["Plane mirror","Concave mirror","Convex mirror","None"],a:2}
 ];
 
 const chapterBanks={
 ch1:{
-title:"Ch 1: Chemical Reactions & Equations",
+title:"Ch 1: Chemical Reactions & Equations (MCQ)",
 questions:[
 {q:"Which of the following is a chemical change?",o:["Melting of ice","Boiling of water","Rusting of iron","Breaking of glass"],a:2},
 {q:"In the reaction 2Mg + O2 → 2MgO, magnesium is:",o:["Reduced","Oxidised","Decomposed","Precipitated"],a:1},
@@ -269,6 +259,214 @@ questions:[
 {q:"When lead nitrate is heated, brown fumes evolved are of:",o:["Oxygen","Nitrogen dioxide","Lead oxide","Nitrogen"],a:1},
 {q:"In a double displacement reaction, there is an exchange of:",o:["Ions","Electrons","Protons","Atoms"],a:0},
 {q:"Which color coating is formed on copper due to corrosion?",o:["Black","Brown","Green","Red"],a:2}
+]
+},
+
+ch1ar:{
+title:"Ch 1: Chemical Reactions & Equations (A&R)",
+questions:[
+{q:"Assertion (A): Respiration is considered an exothermic reaction.\nReason (R): Heat energy is released during respiration.",o:AR_OPTS,a:0},
+{q:"Assertion (A): A chemical equation must be balanced.\nReason (R): It follows the law of conservation of mass.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Silver chloride turns grey in sunlight.\nReason (R): Decomposition of silver chloride occurs in presence of sunlight.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Iron articles get coated with a reddish-brown powder when left in moist air.\nReason (R): Iron reacts with oxygen and moisture to form rust.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Chips manufacturers flush bags of chips with oxygen.\nReason (R): Oxygen prevents chips from getting oxidised.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Burning of magnesium ribbon in air is a combination reaction.\nReason (R): Magnesium combines with oxygen to form magnesium oxide.",o:AR_OPTS,a:0},
+{q:"Assertion (A): White silver bromide is used in black and white photography.\nReason (R): Silver bromide decomposes in sunlight.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Quicklime reacts vigorously with water releasing heat.\nReason (R): It is an endothermic reaction.",o:AR_OPTS,a:2},
+{q:"Assertion (A): Zinc displaces copper from copper sulphate solution.\nReason (R): Zinc is more reactive than copper.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Lead nitrate on heating produces brown fumes.\nReason (R): The brown fumes are of nitrogen dioxide (NO2) gas.",o:AR_OPTS,a:0}
+]
+},
+
+ch2ar:{
+title:"Ch 2: Acids, Bases and Salts (A&R)",
+questions:[
+{q:"Assertion (A): HCl gas does not change the colour of dry blue litmus paper.\nReason (R): HCl gas produces H+ ions only in the presence of water.",o:AR_OPTS,a:0},
+{q:"Assertion (A): While diluting an acid, water should be added to acid.\nReason (R): Dilution of acid is a highly exothermic process.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Tooth decay starts when the pH of the mouth is lower than 5.5.\nReason (R): Tooth enamel made of calcium phosphate is corroded by acid.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Baking soda is used in fire extinguishers.\nReason (R): It releases carbon dioxide when heated or mixed with acid.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Plaster of Paris should be stored in a moisture-proof container.\nReason (R): Moisture turns Plaster of Paris into hard solid gypsum.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Distilled water conducts electricity.\nReason (R): Distilled water does not contain any ionic compounds.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Sodium hydroxide is a strong base.\nReason (R): It completely dissociates in water to give OH- ions.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Bleaching powder is used for disinfecting drinking water.\nReason (R): It releases chlorine which kills germs.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Antacids are used to treat indigestion.\nReason (R): Antacids are acidic in nature.",o:AR_OPTS,a:2},
+{q:"Assertion (A): Washing soda is used to remove permanent hardness of water.\nReason (R): Its chemical formula is Na2CO3.10H2O.",o:AR_OPTS,a:1}
+]
+},
+
+ch3ar:{
+title:"Ch 3: Metals and Non-metals (A&R)",
+questions:[
+{q:"Assertion (A): Sodium and potassium are stored under kerosene oil.\nReason (R): They react vigorously with oxygen and water in open air.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Ionic compounds have high melting and boiling points.\nReason (R): Strong electrostatic force of attraction exists between oppositely charged ions.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Aluminium oxide is an amphoteric oxide.\nReason (R): It reacts with both acids and bases to produce salt and water.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Gold and platinum are found in the free state in nature.\nReason (R): They are highly reactive metals.",o:AR_OPTS,a:2},
+{q:"Assertion (A): Ionic compounds conduct electricity in the solid state.\nReason (R): Movement of ions is possible only in molten or aqueous state.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Copper is used to make electrical wires.\nReason (R): Copper is a good conductor of electricity and is ductile.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Galvanisation protects iron from rusting.\nReason (R): Iron is coated with a thin layer of zinc.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Mercury is a metal that is liquid at room temperature.\nReason (R): All metals are always solid at room temperature.",o:AR_OPTS,a:2},
+{q:"Assertion (A): Alloying improves the properties of a metal.\nReason (R): Stainless steel is an alloy of iron, nickel and chromium.",o:AR_OPTS,a:1},
+{q:"Assertion (A): Carbon cannot reduce oxides of sodium or magnesium.\nReason (R): These metals have higher affinity for oxygen than carbon.",o:AR_OPTS,a:0}
+]
+},
+
+ch4ar:{
+title:"Ch 4: Carbon and its Compounds (A&R)",
+questions:[
+{q:"Assertion (A): Carbon forms a large number of compounds.\nReason (R): Carbon exhibits tetravalency and catenation.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Graphite is a good conductor of electricity.\nReason (R): Each carbon atom in graphite is bonded to three others, leaving one free electron.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Diamond is the hardest natural substance.\nReason (R): In diamond, each carbon atom is bonded to four other carbon atoms in a rigid 3D structure.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Saturated hydrocarbons burn with a clean blue flame.\nReason (R): They undergo complete combustion due to sufficient oxygen.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Soaps do not form lather easily with hard water.\nReason (R): Hard water contains calcium and magnesium salts which form scum with soap.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Carbon compounds are good conductors of electricity.\nReason (R): Covalent compounds do not form ions.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Ethanol is used in cough syrups and tincture of iodine.\nReason (R): Ethanol is a very good solvent.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Ethanoic acid is commonly known as glacial acetic acid.\nReason (R): Pure ethanoic acid freezes at 290 K forming glacier-like crystals.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Detergents are effective even in hard water.\nReason (R): Detergents do not form insoluble precipitates with Ca2+ and Mg2+ ions.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Alkenes undergo addition reactions.\nReason (R): Alkenes are unsaturated hydrocarbons containing double bonds.",o:AR_OPTS,a:0}
+]
+},
+
+ch5ar:{
+title:"Ch 5: Life Processes (A&R)",
+questions:[
+{q:"Assertion (A): Raw materials needed for photosynthesis are CO2 and water.\nReason (R): Chlorophyll absorbs light energy to convert it into chemical energy.",o:AR_OPTS,a:1},
+{q:"Assertion (A): Rings of cartilage are present in the throat.\nReason (R): These ensure that the air-passage does not collapse.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Ventricles have thicker muscular walls than atria.\nReason (R): Ventricles have to pump blood into various organs.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Herbivores have a longer small intestine than carnivores.\nReason (R): Meat is easier to digest than cellulose.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Anaerobic respiration occurs in the absence of oxygen.\nReason (R): In yeast, pyruvate is converted into lactic acid.",o:AR_OPTS,a:2},
+{q:"Assertion (A): Bile juice contains enzymes for digesting fats.\nReason (R): Bile salts break down large fat globules into smaller globules.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Xylem helps in the upward movement of water and minerals.\nReason (R): Transpiration creates a suction pull in plants.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Arteries have thick elastic walls.\nReason (R): Blood emerges from the heart under high pressure.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Excretion is the removal of harmful metabolic wastes from the body.\nReason (R): Nephrons are the basic filtration units in the lungs.",o:AR_OPTS,a:2},
+{q:"Assertion (A): Translocation in phloem is an active process.\nReason (R): It utilizes energy in the form of ATP.",o:AR_OPTS,a:0}
+]
+},
+
+ch6ar:{
+title:"Ch 6: Control and Coordination (A&R)",
+questions:[
+{q:"Assertion (A): Reflex actions are controlled by the spinal cord.\nReason (R): They allow quick responses without waiting for thinking in the brain.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Insulin is secreted by the pancreas.\nReason (R): Insulin helps in regulating blood sugar levels.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Cerebellum controls posture and balance of the body.\nReason (R): It is a part of the forebrain.",o:AR_OPTS,a:2},
+{q:"Assertion (A): Auxin promotes cell elongation in plant shoots.\nReason (R): Auxin diffuses towards the shady side of the shoot.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Iodine is necessary for the synthesis of thyroxin.\nReason (R): Deficiency of iodine causes goitre.",o:AR_OPTS,a:1},
+{q:"Assertion (A): Adrenaline prepares the body for emergency situations.\nReason (R): It increases heartbeat and breathing rate.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Touch-me-not plant leaves fold when touched.\nReason (R): This movement is independent of growth.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Abscisic acid inhibits plant growth.\nReason (R): It causes wilting of leaves.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Nerve impulses travel in one direction across a synapse.\nReason (R): Chemicals are released only from the axon terminal of one neuron.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Pituitary gland is called the master gland.\nReason (R): It secretes hormones that regulate other endocrine glands.",o:AR_OPTS,a:0}
+]
+},
+
+ch7ar:{
+title:"Ch 7: How do Organisms Reproduce? (A&R)",
+questions:[
+{q:"Assertion (A): DNA copying is essential for reproduction.\nReason (R): It passes genetic information from parents to offspring.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Variations are more common in sexual reproduction than asexual.\nReason (R): Sexual reproduction involves fusion of gametes from two parents.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Plasmodium reproduces by multiple fission.\nReason (R): It divides into many daughter cells simultaneously.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Testes are located outside the abdominal cavity in scrotum.\nReason (R): Sperm formation requires a lower temperature than normal body temperature.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Spores in Rhizopus are covered by thick walls.\nReason (R): Thick walls protect them until they come into contact with a moist surface.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Fertilisation in humans takes place in the uterus.\nReason (R): Implantation of the embryo takes place in the uterus.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Flowers are the reproductive organs of angiosperms.\nReason (R): Stamens and carpels are the reproductive parts of a flower.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Amoeba reproduces by binary fission.\nReason (R): It splits into two equal halves in any plane.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Placenta provides nutrition to the developing embryo.\nReason (R): It contains villi that increase surface area for exchange of glucose and oxygen.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Condoms prevent sexually transmitted diseases (STDs).\nReason (R): They act as a physical barrier preventing direct contact.",o:AR_OPTS,a:0}
+]
+},
+
+ch8ar:{
+title:"Ch 8: Heredity (A&R)",
+questions:[
+{q:"Assertion (A): Mendel selected pea plants for his experiments.\nReason (R): Pea plants have contrasting visible traits and short life cycle.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Traits like tallness (T) are dominant over dwarfness (t).\nReason (R): A single copy of T is enough to make the plant tall.",o:AR_OPTS,a:0},
+{q:"Assertion (A): In humans, the sex of the child is determined by the father.\nReason (R): Males produce two types of gametes (X and Y), while females produce only X.",o:AR_OPTS,a:0},
+{q:"Assertion (A): A human zygote with XY chromosomes develops into a male.\nReason (R): The Y chromosome is inherited from the mother.",o:AR_OPTS,a:2},
+{q:"Assertion (A): Genes control traits in living organisms.\nReason (R): A gene is a segment of DNA that provides information for making a protein.",o:AR_OPTS,a:0},
+{q:"Assertion (A): In F2 generation of a monohybrid cross, the phenotypic ratio is 3:1.\nReason (R): The genotypic ratio is 1:2:1.",o:AR_OPTS,a:1},
+{q:"Assertion (A): Recessive traits are expressed only in homozygous condition.\nReason (R): Dominant alleles mask the expression of recessive alleles.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Chromosomes exist in pairs in somatic cells.\nReason (R): One copy is inherited from the father and one from the mother.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Variations help species survive in changing environments.\nReason (R): Some individuals may have traits suited to new conditions.",o:AR_OPTS,a:0},
+{q:"Assertion (A): In a dihybrid cross, traits are inherited independently.\nReason (R): Mendel proposed the law of independent assortment.",o:AR_OPTS,a:0}
+]
+},
+
+ch9ar:{
+title:"Ch 9: Light – Reflection & Refraction (A&R)",
+questions:[
+{q:"Assertion (A): Convex mirrors are used as rear-view mirrors in vehicles.\nReason (R): They always form virtual, erect, and diminished images with a wider field of view.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Concave mirrors are used by dentists.\nReason (R): Concave mirrors form magnified, erect images when the object is between pole and focus.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Light bends when it passes from air into glass.\nReason (R): The speed of light changes in different media.",o:AR_OPTS,a:0},
+{q:"Assertion (A): The refractive index of diamond is very high.\nReason (R): Light travels fastest in diamond.",o:AR_OPTS,a:2},
+{q:"Assertion (A): A convex lens is called a converging lens.\nReason (R): Parallel rays of light meet at a point after passing through it.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Power of a concave lens is positive.\nReason (R): Focal length of a concave lens is negative.",o:AR_OPTS,a:3},
+{q:"Assertion (A): A pencil partly immersed in water appears bent.\nReason (R): This is due to refraction of light.",o:AR_OPTS,a:0},
+{q:"Assertion (A): SI unit of power of a lens is dioptre.\nReason (R): Power is the reciprocal of focal length in metres.",o:AR_OPTS,a:0},
+{q:"Assertion (A): A plane mirror always forms a virtual and erect image.\nReason (R): The image size is equal to the object size.",o:AR_OPTS,a:1},
+{q:"Assertion (A): The magnification produced by a mirror is -1.\nReason (R): The image is real, inverted, and of the same size as the object.",o:AR_OPTS,a:0}
+]
+},
+
+ch10ar:{
+title:"Ch 10: Human Eye & Colourful World (A&R)",
+questions:[
+{q:"Assertion (A): Sky appears blue during the daytime.\nReason (R): Blue light has shorter wavelength and is scattered more by atmospheric particles.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Danger signal lights are red in colour.\nReason (R): Red light has the longest wavelength and is least scattered by fog or smoke.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Stars appear to twinkle at night.\nReason (R): Twinkling is caused by atmospheric refraction of starlight.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Planets do not twinkle.\nReason (R): Planets are much closer to Earth and act as extended sources of light.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Myopia is corrected using a concave lens.\nReason (R): In myopia, the image is formed in front of the retina.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Hypermetropia is also known as near-sightedness.\nReason (R): A hypermetropic person cannot see nearby objects clearly.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Rainbow is always formed in a direction opposite to the Sun.\nReason (R): Water droplets act like small prisms causing dispersion, refraction, and internal reflection.",o:AR_OPTS,a:0},
+{q:"Assertion (A): The sky appears dark to astronauts in space.\nReason (R): There is no atmosphere in space to scatter sunlight.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Sun appears reddish at sunrise and sunset.\nReason (R): Sunlight travels a longer distance through the atmosphere and blue light is scattered away.",o:AR_OPTS,a:0},
+{q:"Assertion (A): White light splits into seven colours when passing through a prism.\nReason (R): Different colours travel at different speeds in glass.",o:AR_OPTS,a:0}
+]
+},
+
+ch11ar:{
+title:"Ch 11: Electricity (A&R)",
+questions:[
+{q:"Assertion (A): Ammeter is always connected in series in a circuit.\nReason (R): Ammeter has very low resistance.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Voltmeter is always connected in parallel across a resistor.\nReason (R): Voltmeter has very high resistance.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Tungsten is used for filaments of electric bulbs.\nReason (R): Tungsten has a very high melting point.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Alloys like nichrome are used in heating elements.\nReason (R): Alloys have higher resistivity than pure metals and do not oxidise easily at high temperatures.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Fuse wire is made of a material with low melting point.\nReason (R): It melts and breaks the circuit during excessive current flow.",o:AR_OPTS,a:0},
+{q:"Assertion (A): In series connection, total resistance decreases.\nReason (R): In series, equivalent resistance is the sum of individual resistances.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Domestic appliances are connected in parallel.\nReason (R): Each appliance gets the same voltage and can operate independently.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Resistance of a wire is directly proportional to its length.\nReason (R): Longer wires offer more obstruction to the flow of electrons.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Ohm's law holds good at constant temperature.\nReason (R): Potential difference is directly proportional to current (V = IR).",o:AR_OPTS,a:0},
+{q:"Assertion (A): Copper has very low resistivity.\nReason (R): Copper is a good conductor of electricity.",o:AR_OPTS,a:0}
+]
+},
+
+ch12ar:{
+title:"Ch 12: Magnetic Effects of Current (A&R)",
+questions:[
+{q:"Assertion (A): Two magnetic field lines never intersect each other.\nReason (R): At the point of intersection, the compass needle would point in two directions which is impossible.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Magnetic field inside a solenoid is uniform.\nReason (R): Field lines inside a solenoid are parallel straight lines.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Soft iron core is used inside an electromagnet.\nReason (R): Soft iron easily gets magnetised and demagnetised.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Earth wire prevents electric shocks.\nReason (R): It provides a low-resistance conducting path for leakage current to the ground.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Right-hand thumb rule gives the direction of magnetic field around a current-carrying wire.\nReason (R): The thumb points in the direction of current and curled fingers show field direction.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Magnetic field lines always emerge from the south pole.\nReason (R): Outside a magnet, field lines go from north to south pole.",o:AR_OPTS,a:3},
+{q:"Assertion (A): Strength of magnetic field increases if current in a conductor increases.\nReason (R): Magnetic field is directly proportional to the magnitude of current.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Overloading can cause a fire in domestic circuits.\nReason (R): Excessive current generates a large amount of heat in the wires.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Fleming's left-hand rule is used to find force on a current-carrying conductor in a magnetic field.\nReason (R): It relates direction of force, magnetic field, and current.",o:AR_OPTS,a:0},
+{q:"Assertion (A): AC (Alternating Current) is preferred over DC for long-distance transmission.\nReason (R): AC can be transmitted over long distances without much loss of energy.",o:AR_OPTS,a:0}
+]
+},
+
+ch13ar:{
+title:"Ch 13: Our Environment (A&R)",
+questions:[
+{q:"Assertion (A): Decomposers play an important role in the ecosystem.\nReason (R): They break down dead organic waste and replenish nutrients in soil.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Energy flow in a food chain is always unidirectional.\nReason (R): Energy captured by autotrophs does not revert back to solar input.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Only 10% of energy is transferred from one trophic level to the next.\nReason (R): The remaining energy is lost as heat and used in life processes.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Ozone layer protects Earth from harmful UV rays.\nReason (R): CFCs (Chlorofluorocarbons) cause depletion of the ozone layer.",o:AR_OPTS,a:1},
+{q:"Assertion (A): Biodegradable wastes are broken down by microorganisms.\nReason (R): Plastic bags are biodegradable wastes.",o:AR_OPTS,a:2},
+{q:"Assertion (A): Humans occupy the top level in many food chains.\nReason (R): Maximum concentration of non-biodegradable chemicals accumulates in humans.",o:AR_OPTS,a:0},
+{q:"Assertion (A): A food web is more stable than a single food chain.\nReason (R): Organisms have alternative food sources in a food web.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Green plants are called producers.\nReason (R): They prepare their own food by photosynthesis.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Food chains generally consist of only 3 or 4 trophic levels.\nReason (R): Very little energy remains available after 4 trophic levels.",o:AR_OPTS,a:0},
+{q:"Assertion (A): Aquarium is a natural ecosystem.\nReason (R): It is a man-made ecosystem that requires regular cleaning.",o:AR_OPTS,a:3}
 ]
 }
 };
@@ -356,7 +554,7 @@ function chooseAnswer(i){
   document.getElementById("result").textContent="Correct Answer! Well done.";
  }else{
   document.getElementById("result").textContent=
-  "Incorrect. Correct answer: "+q.o[q.a];
+  "Incorrect. Correct answer: "+String.fromCharCode(65+q.a);
  }
 
  document.getElementById("nextBtn").style.display="inline-block";
