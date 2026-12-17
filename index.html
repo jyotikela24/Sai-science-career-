@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,7 +30,8 @@ main{padding:20px 12px;max-width:650px;margin:auto}
  box-shadow:0 4px 15px #0000000c;
  text-align:center;
 }
-h2{font-size:23px}
+h2{font-size:23px;margin-top:0}
+h3{font-size:19px}
 p{font-size:17px;line-height:1.5}
 button{
  background:#173b78;
@@ -44,7 +44,7 @@ button{
  margin:7px;
 }
 button:active{opacity:.8}
-.option{
+.option, .chapter-btn{
  display:block;
  width:100%;
  background:#edf2fa;
@@ -52,9 +52,36 @@ button:active{opacity:.8}
  border:1px solid #d5deed;
  text-align:left;
  margin:10px 0;
+ font-size:16px;
+}
+.chapter-btn{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.badge{
+ font-size:12px;
+ padding:4px 8px;
+ border-radius:8px;
+ background:#d1fae5;
+ color:#166534;
+ font-weight:bold;
+}
+.badge-soon{
+ background:#e2e8f0;
+ color:#475569;
+}
+.section-title{
+ text-align:left;
+ color:#173b78;
+ margin:20px 0 8px;
+ font-size:18px;
+ font-weight:bold;
+ border-bottom:2px solid #edf2fa;
+ padding-bottom:5px;
 }
 .option:disabled{opacity:1}
-#quiz{display:none}
+#quiz, #chapters{display:none}
 #result{font-weight:bold;font-size:20px;margin:15px}
 .small{font-size:14px;color:#64748b}
 footer{
@@ -102,8 +129,72 @@ footer{
 <div class="card">
 <h2>Chapter-wise Practice</h2>
 <p>Physics • Chemistry • Biology</p>
-<p class="small">Full chapter-wise question bank coming soon.</p>
-<button onclick="comingSoon()">Explore Chapters</button>
+<p class="small">Select a chapter to start practicing MCQs.</p>
+<button onclick="showChapters()">Explore Chapters</button>
+</div>
+
+<div class="card" id="chapters">
+<h2>Class 10 Science Chapters</h2>
+
+<div class="section-title">Chemistry</div>
+<button class="chapter-btn" onclick="startChapter('ch1')">
+  <span>1. Chemical Reactions & Equations</span>
+  <span class="badge">10 MCQs</span>
+</button>
+<button class="chapter-btn" onclick="comingSoon()">
+  <span>2. Acids, Bases and Salts</span>
+  <span class="badge badge-soon">Soon</span>
+</button>
+<button class="chapter-btn" onclick="comingSoon()">
+  <span>3. Metals and Non-metals</span>
+  <span class="badge badge-soon">Soon</span>
+</button>
+<button class="chapter-btn" onclick="comingSoon()">
+  <span>4. Carbon and its Compounds</span>
+  <span class="badge badge-soon">Soon</span>
+</button>
+
+<div class="section-title">Biology</div>
+<button class="chapter-btn" onclick="comingSoon()">
+  <span>5. Life Processes</span>
+  <span class="badge badge-soon">Soon</span>
+</button>
+<button class="chapter-btn" onclick="comingSoon()">
+  <span>6. Control and Coordination</span>
+  <span class="badge badge-soon">Soon</span>
+</button>
+<button class="chapter-btn" onclick="comingSoon()">
+  <span>7. How do Organisms Reproduce?</span>
+  <span class="badge badge-soon">Soon</span>
+</button>
+<button class="chapter-btn" onclick="comingSoon()">
+  <span>8. Heredity</span>
+  <span class="badge badge-soon">Soon</span>
+</button>
+<button class="chapter-btn" onclick="comingSoon()">
+  <span>13. Our Environment</span>
+  <span class="badge badge-soon">Soon</span>
+</button>
+
+<div class="section-title">Physics</div>
+<button class="chapter-btn" onclick="comingSoon()">
+  <span>9. Light – Reflection and Refraction</span>
+  <span class="badge badge-soon">Soon</span>
+</button>
+<button class="chapter-btn" onclick="comingSoon()">
+  <span>10. The Human Eye & Colourful World</span>
+  <span class="badge badge-soon">Soon</span>
+</button>
+<button class="chapter-btn" onclick="comingSoon()">
+  <span>11. Electricity</span>
+  <span class="badge badge-soon">Soon</span>
+</button>
+<button class="chapter-btn" onclick="comingSoon()">
+  <span>12. Magnetic Effects of Electric Current</span>
+  <span class="badge badge-soon">Soon</span>
+</button>
+
+<button onclick="goHome()">Back to Home</button>
 </div>
 
 <div class="card">
@@ -113,7 +204,7 @@ footer{
 </div>
 
 <div class="card" id="quiz">
-<h2>Free Science Demo Test</h2>
+<h2 id="quizTitle">Free Science Demo Test</h2>
 <p id="progress"></p>
 <h3 id="question"></h3>
 <div id="options"></div>
@@ -136,7 +227,7 @@ footer{
 </footer>
 
 <script>
-const questions=[
+const demoQuestions=[
 {
 q:"Which gas is released during photosynthesis?",
 o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],
@@ -164,14 +255,61 @@ a:2
 }
 ];
 
+const chapterBanks={
+ch1:{
+title:"Ch 1: Chemical Reactions & Equations",
+questions:[
+{q:"Which of the following is a chemical change?",o:["Melting of ice","Boiling of water","Rusting of iron","Breaking of glass"],a:2},
+{q:"In the reaction 2Mg + O2 → 2MgO, magnesium is:",o:["Reduced","Oxidised","Decomposed","Precipitated"],a:1},
+{q:"Which gas is evolved when dilute HCl reacts with zinc granules?",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:3},
+{q:"A reaction in which heat is released is called:",o:["Endothermic reaction","Exothermic reaction","Decomposition reaction","Displacement reaction"],a:1},
+{q:"The chemical formula of slaked lime is:",o:["CaO","CaCO3","Ca(OH)2","CaCl2"],a:2},
+{q:"Which type of reaction is: CaCO3(s) → CaO(s) + CO2(g)?",o:["Combination","Displacement","Thermal decomposition","Double displacement"],a:2},
+{q:"Rancidity of oily food is prevented by flushing packets with:",o:["Oxygen","Nitrogen","Hydrogen","Carbon dioxide"],a:1},
+{q:"When lead nitrate is heated, brown fumes evolved are of:",o:["Oxygen","Nitrogen dioxide","Lead oxide","Nitrogen"],a:1},
+{q:"In a double displacement reaction, there is an exchange of:",o:["Ions","Electrons","Protons","Atoms"],a:0},
+{q:"Which color coating is formed on copper due to corrosion?",o:["Black","Brown","Green","Red"],a:2}
+]
+}
+};
+
+let activeQuestions=[];
+let activeTitle="";
 let current=0;
 let score=0;
 let answered=false;
 
+function showChapters(){
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("chapters").style.display="block";
+ document.getElementById("chapters").scrollIntoView({behavior:"smooth"});
+}
+
+function goHome(){
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("chapters").style.display="none";
+ document.getElementById("home").style.display="block";
+ document.getElementById("home").scrollIntoView({behavior:"smooth"});
+}
+
 function startDemo(){
+ activeQuestions=demoQuestions;
+ activeTitle="Free Science Demo Test";
+ beginQuiz();
+}
+
+function startChapter(id){
+ activeQuestions=chapterBanks[id].questions;
+ activeTitle=chapterBanks[id].title;
+ document.getElementById("chapters").style.display="none";
+ beginQuiz();
+}
+
+function beginQuiz(){
  current=0;
  score=0;
  document.getElementById("home").style.display="none";
+ document.getElementById("quizTitle").textContent=activeTitle;
  document.getElementById("quiz").style.display="block";
  showQuestion();
  document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
@@ -179,9 +317,9 @@ function startDemo(){
 
 function showQuestion(){
  answered=false;
- const q=questions[current];
+ const q=activeQuestions[current];
  document.getElementById("progress").textContent=
- "Question "+(current+1)+" of "+questions.length;
+ "Question "+(current+1)+" of "+activeQuestions.length;
  document.getElementById("question").textContent=q.q;
  document.getElementById("result").textContent="";
  document.getElementById("nextBtn").style.display="none";
@@ -202,7 +340,7 @@ function chooseAnswer(i){
  if(answered)return;
  answered=true;
 
- const q=questions[current];
+ const q=activeQuestions[current];
  const buttons=document.querySelectorAll(".option");
 
  buttons.forEach((btn,index)=>{
@@ -229,28 +367,29 @@ function nextQuestion(){
 
  current++;
 
- if(current<questions.length){
+ if(current<activeQuestions.length){
   showQuestion();
  }else{
-  document.getElementById("question").textContent="Demo Test Completed!";
+  document.getElementById("question").textContent="Test Completed!";
   document.getElementById("options").innerHTML="";
   document.getElementById("progress").textContent="Your final score";
   document.getElementById("result").textContent=
-  "You scored "+score+" out of "+questions.length;
+  "You scored "+score+" out of "+activeQuestions.length;
   document.getElementById("nextBtn").style.display="none";
 
   const restart=document.createElement("button");
   restart.textContent="Try Again";
-  restart.onclick=startDemo;
+  restart.onclick=beginQuiz;
   document.getElementById("options").appendChild(restart);
+
+  const chBtn=document.createElement("button");
+  chBtn.textContent="All Chapters";
+  chBtn.onclick=showChapters;
+  document.getElementById("options").appendChild(chBtn);
 
   const home=document.createElement("button");
   home.textContent="Back to Home";
-  home.onclick=()=>{
-   document.getElementById("quiz").style.display="none";
-   document.getElementById("home").style.display="block";
-   document.getElementById("home").scrollIntoView();
-  };
+  home.onclick=goHome;
   document.getElementById("options").appendChild(home);
  }
 }
